@@ -1,0 +1,30 @@
+cardkit 快速开始
+================
+
+这是一套「把任意小说做成可导入世界书的角色卡」的通用工具包，单文件、零依赖。
+完整流程看 AI操作手册.md；规范与原理看 README.md。
+
+目录说明
+  cardkit.py          工具本体（构建/验收/CLI/文本处理，全在一个文件里）
+  README.md           规范、红线、注入预算原理的完整参考
+  AI操作手册.md       给接手做卡的 AI 看的操作流程（重点读）
+  template_project.py 空白工程模板（复制成 project.py 只填几个字段）
+  快速开始.txt        本文件
+
+三步出卡（详情见 AI操作手册.md 第 4 节）
+---------------------------------------
+1) 建工程
+   python cardkit.py init "你的书.txt" --name 书名 --parts 3
+
+2) 看人名候选，通读确认后填进生成的 project.py 的 NAMES
+   python cardkit.py cast "你的书.txt" --top 40
+
+3) 手写 ENT（角色/地区/世界观），然后生成 + 验收
+   python cardkit.py gen    <工程目录>/project.py
+   python cardkit.py verify <工程目录>/project.py
+   必须看到「合计问题 0」「原文覆盖 100.0%」才算完成。
+
+只有第 3 步（写实体）需要动脑。剧情和事件是原文自动铺的，一个字都不删。
+
+想先确认环境能跑？照 AI操作手册.md 第 11 节的「最小可跑示例」走一遍即可，
+整个过程用的是占位《示例书》，不依赖任何具体作品。

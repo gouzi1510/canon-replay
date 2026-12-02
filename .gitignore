@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 配置与凭据（绝不进版本库）
+.env
+backend/.env
+backend/.token_secret
+backend/.transport_key
+backend/date_data/
+backend/web_api/.token_secret
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地会话产物（截图、临时脚本、日志、记忆）
+.workbuddy/
+*.log

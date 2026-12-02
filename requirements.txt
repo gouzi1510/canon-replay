@@ -1,0 +1,32 @@
+# canon-replay 运行依赖
+# 安装：pip install -r requirements.txt
+#
+# 依据：对本仓库所有 .py 做 AST 全量解析得到 13 个直接 import 的第三方包，
+# 另补 4 个运行必需但未被直接 import 的包（表单解析 / 配置 / OpenAI 兼容 / SSE）。
+
+# ── Web 框架 ──────────────────────────────────────────
+fastapi>=0.110                 # APIRouter / Depends / UploadFile（9 个文件）
+uvicorn[standard]>=0.27        # main.py 启动服务（含 httptools/watchfiles）
+python-multipart>=0.0.9        # FastAPI 解析 UploadFile 表单（间接必需）
+pydantic>=2.5                  # 请求体模型（4 个文件）
+pydantic-settings>=2.1         # 配置读取（保留，兼容原项目配置方式）
+
+# ── 智能体与模型 ──────────────────────────────────────
+langchain>=0.2                 # agent/builder.py、model/{settings,bot_model}.py
+langchain-core>=0.2            # tools/browser.py、worldbook/{engine,plot}.py
+langchain-ollama>=0.2          # model/settings.py（Ollama 模型工厂）
+langchain-openai>=0.1          # OpenAI 兼容模型支持（用户明确要求）
+openai>=1.30                   # model/settings.py 直接 import
+httpx>=0.27                    # 模型探测、AstrBot 同步（4 个文件）
+requests>=2.31                 # tools/weather.py（Open-Meteo 天气查询）
+
+# ── 系统 / 实时通信 ───────────────────────────────────
+psutil>=5.9                    # 进程检测（llamacpp_conf.py、runtime.py）
+websockets>=12.0               # SSE / WS 运行依赖（uvicorn[standard] 传递，显式声明）
+
+# ── 加密 ─────────────────────────────────────────────
+cryptography>=42.0             # cipher.py / vault.py（原项目靠传递依赖存活，此处显式声明）
+
+# ── 多媒体 ───────────────────────────────────────────
+av>=12.0                       # web_api/core/video_thumbs.py 视频首帧提取
+pillow>=10.0                   # PIL，video_thumbs.py 图像处理
